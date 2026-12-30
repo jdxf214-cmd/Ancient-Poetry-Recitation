@@ -201,6 +201,61 @@
   .rli .play svg{width:16px;height:16px}
   .rli .del{width:33px;height:33px;border-radius:50%;border:none;background:none;color:#B3AA98;cursor:pointer;font-size:15px;flex:none}
 
+  /* ---------- 磨耳朵 ---------- */
+  .listen-wrap{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:16px;align-items:stretch;height:calc(100vh - 250px);min-height:520px;max-height:820px}
+  .listen-player{display:flex;flex-direction:column;min-height:0;background:#FFFDF7;border:1px solid #fff;border-radius:20px;box-shadow:0 8px 24px rgba(64,54,36,.07);overflow:hidden}
+  .disc-zone{flex:none;display:flex;justify-content:center;align-items:center;padding:18px 0 16px;background:linear-gradient(170deg,#F1EADA 0%,#E4DBC4 60%,#DCD2B8 100%);border-bottom:1px solid rgba(90,82,66,.09)}
+  .now-zone{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 18px 12px;background:rgba(255,253,247,.94)}
+  .disc{width:132px;height:132px;border-radius:50%;position:relative;flex:none;background:repeating-radial-gradient(circle at 50% 50%, #2C2721 0 2px, #3A342C 2px 4px);box-shadow:0 12px 26px rgba(40,34,24,.26), inset 0 0 0 2px rgba(255,255,255,.05);animation:discSpin 10s linear infinite;animation-play-state:paused}
+  .disc.playing{animation-play-state:running}
+  .disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 10deg, rgba(255,255,255,.18), rgba(255,255,255,0) 24%, rgba(255,255,255,0) 58%, rgba(255,255,255,.12) 74%, rgba(255,255,255,0) 88%);pointer-events:none}
+  .disc-lab{position:absolute;left:50%;top:50%;width:46%;height:46%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 50% 38%, #F6EAD3, #DCC29A);display:flex;align-items:center;justify-content:center;color:var(--cin);font-family:var(--serif);font-size:15px;letter-spacing:.08em;text-indent:.08em;box-shadow:inset 0 0 0 1px rgba(120,90,50,.22), 0 0 0 3px rgba(20,17,13,.55)}
+  @keyframes discSpin{to{transform:rotate(360deg)}}
+  .listen-now{flex:1;min-height:0;display:flex;flex-direction:column;text-align:center}
+  .listen-now .lt{font-family:var(--serif);font-size:20px;color:#2C2821;letter-spacing:.14em}
+  .listen-now .la{font-size:11px;color:#948C7C;margin-top:5px;letter-spacing:.06em}
+  .listen-lines{position:relative;margin-top:10px;flex:1;min-height:56px;overflow-y:auto}
+  .listen-lines .ln{font-family:var(--serif);font-size:16px;line-height:2.05;color:#B3AA98;letter-spacing:.06em;transition:.25s;padding:2px 6px;border-radius:10px}
+  .listen-lines .ln.cur{color:var(--ink);font-weight:600;background:rgba(179,70,57,.08)}
+  .listen-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;flex:none}
+  .lctl{width:42px;height:42px;border-radius:50%;border:1px solid rgba(90,82,66,.14);background:#F5EFE2;color:#5A554A;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.18s}
+  .lctl svg{width:17px;height:17px}
+  .lplay{width:58px;height:58px;border:none;background:linear-gradient(140deg,#C45E4C,#A8402F);color:#FFF6EA;box-shadow:0 10px 22px rgba(168,64,47,.28)}
+  .lplay svg{width:23px;height:23px}
+  .lplay:active{transform:scale(.95)}
+  .lloop.on{background:var(--cin);border-color:var(--cin);color:#FFF6EA}
+  .listen-mode{font-size:11px;color:#A79D89;margin-top:9px;letter-spacing:.06em}
+  .listen-tip{flex:none;font-size:11px;color:#A79D89;margin:8px 0 0;letter-spacing:.06em;text-align:center}
+  .listen-side{display:flex;flex-direction:column;min-height:0;background:rgba(255,253,247,.72);border:1px solid #fff;border-radius:20px;padding:14px 16px 12px;box-shadow:0 8px 24px rgba(64,54,36,.07)}
+  #lnTodayPane,#lnHistPane{display:flex;flex-direction:column;flex:1;min-height:0}
+  .ltabs{display:flex;gap:8px;margin-bottom:12px;flex:none}
+  .ltab{flex:1;border:1px solid rgba(90,82,66,.14);background:rgba(255,255,255,.62);color:#6B6353;border-radius:12px;padding:10px 0;font-size:13px;letter-spacing:.08em;cursor:pointer;transition:.18s}
+  .ltab.on{background:linear-gradient(135deg,#C35A49,#A9402F);color:#FFF6EA;border-color:transparent;font-weight:600;box-shadow:0 4px 12px rgba(169,64,47,.26)}
+  .llist{flex:1;min-height:0;overflow-y:auto;margin-top:10px;padding-right:2px}
+  .llist,.listen-lines{scrollbar-width:thin;scrollbar-color:rgba(90,82,66,.14) transparent}
+  .llist::-webkit-scrollbar,.listen-lines::-webkit-scrollbar{width:6px;height:6px}
+  .llist::-webkit-scrollbar-thumb,.listen-lines::-webkit-scrollbar-thumb{background:rgba(90,82,66,.12);border-radius:999px}
+  .llist::-webkit-scrollbar-thumb:hover,.listen-lines::-webkit-scrollbar-thumb:hover{background:rgba(90,82,66,.22)}
+  .llist::-webkit-scrollbar-track,.listen-lines::-webkit-scrollbar-track{background:transparent}
+  .litem{display:flex;align-items:flex-start;gap:12px;background:var(--card);border:1px solid #fff;border-radius:15px;padding:12px 14px;margin-top:9px;cursor:pointer;box-shadow:0 5px 14px rgba(64,54,36,.05);transition:.18s}
+  .litem:active{transform:scale(.99)}
+  .litem.playing{outline:2px solid rgba(179,70,57,.4);outline-offset:-1px}
+  .litem .no{flex:none;width:24px;height:24px;border-radius:8px;background:rgba(179,70,57,.08);color:var(--cin);font-size:11px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;margin-top:1px}
+  .litem.playing .no{background:var(--cin);color:#FFF6EA}
+  .litem .body{flex:1;min-width:0}
+  .litem .row1{display:flex;align-items:baseline;gap:14px}
+  .litem .nm{font-family:var(--serif);font-size:15.5px;color:#332F28;letter-spacing:.04em;flex:0 1 auto;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .litem .au{flex:none;margin-left:auto;font-size:11.5px;color:#948C7C;letter-spacing:.03em}
+  .litem .tm{flex:none;margin-left:auto;font-size:11px;color:#A79D89;letter-spacing:.02em}
+  .litem .grad{font-size:11.5px;color:#948C7C;margin-top:4px;letter-spacing:.03em}
+  #lnGradeChips{flex-wrap:wrap;overflow:visible;row-gap:8px}
+  @media(max-width:720px){
+    .listen-wrap{grid-template-columns:1fr;height:auto;min-height:0;max-height:none}
+    .listen-player{overflow:visible}
+    .listen-lines{flex:none;min-height:120px;max-height:34vh}
+    .llist{flex:none;overflow:visible;max-height:none}
+  }
+
   /* ---------- 底部导航 ---------- */
   .dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--safe-b));width:min(430px,calc(100% - 26px));display:flex;background:rgba(255,253,247,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #fff;border-radius:999px;box-shadow:0 12px 34px rgba(60,50,35,.15);padding:6px;z-index:40}
   .dock button{flex:1;border:none;background:none;color:#8B8375;padding:8px 0 7px;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;letter-spacing:.08em;cursor:pointer;transition:.18s}
@@ -294,6 +349,39 @@
     </div>
   </section>
 
+  <!-- 磨耳朵 -->
+  <section class="page" id="page-listen">
+    <div class="ph">
+      <div class="eyebrow">LISTEN · 磨耳朵</div>
+      <h1>磨耳朵</h1>
+      <div class="sub" id="lnSub"></div>
+    </div>
+    <div class="listen-wrap">
+      <div class="listen-player">
+        <div class="disc-zone">
+          <div class="disc" id="lnDisc"><div class="disc-lab" id="lnDiscLab">听</div></div>
+        </div>
+        <div class="now-zone">
+          <div class="listen-now" id="listenNow"></div>
+          <div class="listen-tip">设备语音朗读 · 可离线使用</div>
+        </div>
+      </div>
+      <div class="listen-side">
+        <div class="ltabs" id="lnTabs">
+          <button class="ltab on" data-tab="today">今日听单</button>
+          <button class="ltab" data-tab="history">历史畅听</button>
+        </div>
+        <div id="lnTodayPane">
+          <div class="chips" id="lnGradeChips"></div>
+          <div class="llist" id="listenList"></div>
+        </div>
+        <div id="lnHistPane" style="display:none">
+          <div class="llist" id="listenHist"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 录音回放弹层 -->
   <div class="sheet" id="sheet">
     <div class="veil" id="sheetVeil"></div>
@@ -337,6 +425,10 @@
   <button data-tab="checkin">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg>
     打卡
+  </button>
+  <button data-tab="listen">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="14" width="4.5" height="7" rx="2"/><rect x="17" y="14" width="4.5" height="7" rx="2"/></svg>
+    磨耳朵
   </button>
   <button data-tab="calendar">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
@@ -419,6 +511,7 @@ function switchTab(name){
   $$('#dock button').forEach(function(b){b.classList.toggle('on', b.dataset.tab===name)});
   $$('.page').forEach(function(p){p.classList.toggle('on', p.id==='page-'+name)});
   if(name==='checkin'){renderDayBar()}
+  if(name==='listen'){renderListenChips(); renderListenNow(); if(ltTab==='history'){renderListenHistory()}else{renderListenList()}}
   if(name==='calendar'){renderCalendar()}
   window.scrollTo(0,0);
 }
@@ -638,6 +731,7 @@ function toggleRec(){
   startRec();
 }
 function startRec(){
+  if(spk.playing || spk.paused){ listenStop(); }
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
     toast('当前环境无法调用麦克风：请通过 https 或局域网地址访问'); return;
   }
@@ -714,6 +808,7 @@ $('#btnSave').addEventListener('click',function(){
 });
 window.addEventListener('pagehide',function(){
   if(recStream){recStream.getTracks().forEach(function(t){t.stop()})}
+  if(TTS_OK){try{speechSynthesis.cancel()}catch(e){}}
 });
 
 /* ---------- 日历 ---------- */
@@ -808,6 +903,235 @@ $('#dayList').addEventListener('click',function(e){
   }
 });
 
+/* ---------- 磨耳朵（设备语音朗读） ---------- */
+var TTS_OK=!!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+var LS_HIST='gc_listen_hist_v1';
+var listenHist=[]; try{listenHist=JSON.parse(localStorage.getItem(LS_HIST)||'[]')}catch(e){listenHist=[]}
+if(!Array.isArray(listenHist)) listenHist=[];
+var lf={grade:0};
+var ltTab='today';
+var spk={poemId:null, item:0, items:[], playing:false, paused:false, mode:'list', seq:0};
+var ICO_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+var ICO_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+var ICO_PREV='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zM20 6v12l-9-6z"/></svg>';
+var ICO_NEXT='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 6h-2v12h2zM4 6v12l9-6z"/></svg>';
+var ICO_LOOP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>';
+if(TTS_OK){ try{ speechSynthesis.getVoices() }catch(e){} }
+
+function poemById(id){ return POEMS.find(function(p){return p.id===id}) }
+function listenFiltered(){
+  return POEMS.filter(function(p){
+    if(lf.grade && p.grade!==lf.grade) return false;
+    return true;
+  });
+}
+function fmtListenTime(ts){
+  var d=new Date(ts), n=new Date();
+  var hm=pad(d.getHours())+':'+pad(d.getMinutes());
+  var day0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();
+  var d0=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
+  var diff=Math.round((day0-d0)/864e5);
+  if(diff<=0) return '今天 '+hm;
+  if(diff===1) return '昨天 '+hm;
+  if(d.getFullYear()===n.getFullYear()) return (d.getMonth()+1)+'月'+d.getDate()+'日 '+hm;
+  return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';
+}
+function recordListen(pid){
+  listenHist=listenHist.filter(function(h){return h.poemId!==pid});
+  listenHist.unshift({poemId:pid, at:Date.now()});
+  if(listenHist.length>200) listenHist.length=200;
+  try{localStorage.setItem(LS_HIST, JSON.stringify(listenHist))}catch(e){}
+  if(ltTab==='history') renderListenHistory();
+}
+function renderListenChips(){
+  var g=$('#lnGradeChips'); g.innerHTML='';
+  [['全部',0],['一年级',1],['二年级',2],['三年级',3],['四年级',4],['五年级',5],['六年级',6]].forEach(function(it){
+    var c=document.createElement('button');
+    c.className='chip'+(lf.grade===it[1]?' on':''); c.textContent=it[0]; c.dataset.v=it[1];
+    g.appendChild(c);
+  });
+}
+function buildSpkItems(p){
+  var items=[{kind:'head', text:'《'+p.title+'》，'+p.dynasty+'，'+p.author}];
+  p.lines.forEach(function(l,i){ items.push({kind:'line', idx:i, text:l}) });
+  return items;
+}
+function pickZhVoice(){
+  try{
+    var vs=speechSynthesis.getVoices()||[];
+    var zh=vs.filter(function(v){return /^(zh|cmn)/i.test(v.lang)});
+    if(!zh.length) return null;
+    var cn=zh.filter(function(v){return /zh[-_]CN|cmn/i.test(v.lang)});
+    return (cn.length?cn:zh)[0];
+  }catch(e){ return null }
+}
+function stopSpeak(){ spk.seq++; try{ speechSynthesis.cancel() }catch(e){} }
+function speakCurrent(){
+  if(!TTS_OK || !spk.playing) return;
+  var p=poemById(spk.poemId); if(!p){ listenStop(); return }
+  if(!spk.items.length) spk.items=buildSpkItems(p);
+  if(spk.item<0 || spk.item>=spk.items.length) spk.item=0;
+  var it=spk.items[spk.item];
+  var seq=++spk.seq;
+  try{ speechSynthesis.cancel() }catch(e){}
+  var u=new SpeechSynthesisUtterance(it.text);
+  u.lang='zh-CN';
+  var v=pickZhVoice(); if(v) u.voice=v;
+  u.rate=0.9;
+  u.onend=function(){
+    if(seq!==spk.seq || !spk.playing) return;
+    spk.item++;
+    if(spk.item>=spk.items.length){ onSpkPoemEnd(); return }
+    speakCurrent();
+  };
+  u.onerror=function(){
+    if(seq!==spk.seq || !spk.playing) return;
+    listenStop();
+    toast('语音朗读不可用，请检查设备中文语音');
+  };
+  renderListenNow(); updateListenMark();
+  try{ speechSynthesis.speak(u) }catch(e){}
+}
+function onSpkPoemEnd(){
+  if(spk.mode==='loop'){ spk.item=0; speakCurrent(); return }
+  var list=listenFiltered();
+  if(!list.length){ listenStop(); return }
+  var i=list.findIndex(function(p){return p.id===spk.poemId});
+  var np=list[(i+1)%list.length];
+  spk.poemId=np.id; spk.items=buildSpkItems(np); spk.item=0;
+  recordListen(np.id);
+  speakCurrent();
+}
+function listenPlay(pid){
+  if(!TTS_OK){ toast('当前浏览器不支持语音朗读，请换用 Safari / Chrome'); return }
+  var p=poemById(pid); if(!p) return;
+  stopSpeak();
+  spk.poemId=pid; spk.items=buildSpkItems(p); spk.item=0;
+  spk.playing=true; spk.paused=false;
+  recordListen(pid);
+  speakCurrent();
+}
+function listenStop(){
+  stopSpeak();
+  spk.playing=false; spk.paused=false;
+  renderListenNow(); updateListenMark();
+}
+function listenToggle(){
+  if(!TTS_OK){ toast('当前浏览器不支持语音朗读，请换用 Safari / Chrome'); return }
+  if(spk.playing){
+    stopSpeak(); spk.playing=false; spk.paused=true;
+    renderListenNow(); updateListenMark(); return;
+  }
+  if(spk.paused && poemById(spk.poemId) && spk.items.length){
+    spk.playing=true; spk.paused=false; speakCurrent(); return;
+  }
+  var p=poemById(spk.poemId) || listenFiltered()[0];
+  if(!p){ toast('当前筛选下没有诗词'); return }
+  listenPlay(p.id);
+}
+function listenStep(dir){
+  var list=listenFiltered();
+  if(!list.length){ toast('当前筛选下没有诗词'); return }
+  var i=list.findIndex(function(p){return p.id===spk.poemId});
+  if(i<0) i=0; else i=(i+dir+list.length)%list.length;
+  listenPlay(list[i].id);
+}
+function renderListenNow(){
+  var box=$('#listenNow'); if(!box) return;
+  var p=poemById(spk.poemId);
+  var disc=$('#lnDisc');
+  if(disc) disc.classList.toggle('playing', !!(spk.playing && !spk.paused));
+  if(!p){ box.innerHTML='<div class="lt">—</div>'; return }
+  var lab=$('#lnDiscLab');
+  if(lab) lab.textContent=p.title.replace(/[（(].*?[)）]/g,'').slice(0,2)||'听';
+  var curLine=-1;
+  if(spk.items.length && spk.items[spk.item] && spk.items[spk.item].kind==='line') curLine=spk.items[spk.item].idx;
+  var playIco=(spk.playing && !spk.paused)?ICO_PAUSE:ICO_PLAY;
+  box.innerHTML='<div class="lt">'+esc(p.title)+'</div>'
+    +'<div class="la">['+p.dynasty+'] '+esc(p.author)+' · '+gradeName(p)+'</div>'
+    +'<div class="listen-lines" id="listenLines">'
+    +p.lines.map(function(l,i){return '<div class="ln'+(i===curLine?' cur':'')+'">'+esc(l)+'</div>'}).join('')
+    +'</div>'
+    +'<div class="listen-ctl">'
+    +'<button class="lctl" id="lnPrev" aria-label="上一首">'+ICO_PREV+'</button>'
+    +'<button class="lctl lplay" id="lnPlay" aria-label="播放/暂停">'+playIco+'</button>'
+    +'<button class="lctl" id="lnNext" aria-label="下一首">'+ICO_NEXT+'</button>'
+    +'<button class="lctl lloop'+(spk.mode==='loop'?' on':'')+'" id="lnLoop" aria-label="单曲循环">'+ICO_LOOP+'</button>'
+    +'</div>'
+    +'<div class="listen-mode" id="lnModeTxt">'+(spk.mode==='loop'?'单曲循环':'列表连播')+'</div>';
+  if(curLine>=0){
+    var lb=$('#listenLines'), cl=lb.querySelector('.ln.cur');
+    if(cl) lb.scrollTop=Math.max(0, cl.offsetTop-lb.clientHeight/2+cl.offsetHeight/2);
+  }
+}
+function renderListenList(){
+  var list=listenFiltered();
+  var sub=$('#lnSub'); if(sub) sub.innerHTML='统编版小学语文 · 共 <b>'+list.length+'</b> 首 · 点篇目开始朗读';
+  var box=$('#listenList'); if(!box) return;
+  if(!list.length){ box.innerHTML='<div class="empty">没有符合条件的诗词</div>'; return }
+  box.innerHTML=list.map(function(p,i){
+    return '<div class="litem'+(p.id===spk.poemId?' playing':'')+'" data-id="'+p.id+'">'
+      +'<span class="no">'+(i+1)+'</span>'
+      +'<div class="body">'
+      +'<div class="row1"><span class="nm">'+esc(p.title)+'</span><span class="au">['+p.dynasty+'] '+esc(p.author)+' · '+esc(p.genre)+'</span></div>'
+      +'<div class="grad">'+gradeName(p)+'</div>'
+      +'</div></div>';
+  }).join('');
+}
+function renderListenHistory(){
+  var box=$('#listenHist'); if(!box) return;
+  if(!listenHist.length){ box.innerHTML='<div class="empty">还没有收听记录，去「今日听单」选一首吧</div>'; return }
+  var html='', n=0;
+  listenHist.forEach(function(h){
+    var p=poemById(h.poemId); if(!p) return;
+    n++;
+    html+='<div class="litem'+(p.id===spk.poemId?' playing':'')+'" data-id="'+p.id+'">'
+      +'<span class="no">'+n+'</span>'
+      +'<div class="body">'
+      +'<div class="row1"><span class="nm">'+esc(p.title)+'</span><span class="tm">'+fmtListenTime(h.at)+'</span></div>'
+      +'<div class="grad">'+gradeName(p)+'</div>'
+      +'</div></div>';
+  });
+  box.innerHTML=html||'<div class="empty">还没有收听记录</div>';
+}
+function setListenTab(tab){
+  ltTab=tab;
+  $$('#lnTabs .ltab').forEach(function(b){ b.classList.toggle('on', b.dataset.tab===tab) });
+  $('#lnTodayPane').style.display=(tab==='today')?'':'none';
+  $('#lnHistPane').style.display=(tab==='history')?'':'none';
+  if(tab==='history'){ renderListenHistory() } else { renderListenList() }
+}
+function updateListenMark(){
+  $$('#listenList .litem, #listenHist .litem').forEach(function(c){ c.classList.toggle('playing', +c.dataset.id===spk.poemId) });
+}
+function onListenItemClick(e){
+  var c=e.target.closest('.litem'); if(!c) return;
+  var pid=+c.dataset.id;
+  if(spk.playing && spk.poemId===pid){ listenToggle(); return }
+  listenPlay(pid);
+}
+$('#lnTabs').addEventListener('click',function(e){
+  var b=e.target.closest('.ltab'); if(!b) return;
+  setListenTab(b.dataset.tab);
+});
+$('#lnGradeChips').addEventListener('click',function(e){
+  var c=e.target.closest('.chip'); if(!c) return;
+  lf.grade=+c.dataset.v; renderListenChips(); renderListenList();
+});
+$('#listenList').addEventListener('click', onListenItemClick);
+$('#listenHist').addEventListener('click', onListenItemClick);
+$('#listenNow').addEventListener('click',function(e){
+  if(e.target.closest('#lnPlay')){ listenToggle(); return }
+  if(e.target.closest('#lnPrev')){ listenStep(-1); return }
+  if(e.target.closest('#lnNext')){ listenStep(1); return }
+  if(e.target.closest('#lnLoop')){
+    spk.mode=(spk.mode==='loop')?'list':'loop';
+    renderListenNow();
+    toast(spk.mode==='loop'?'单曲循环':'列表连播');
+    return;
+  }
+});
+
 /* ---------- 初始化 ---------- */
 openDB().catch(function(){});
 renderChips();
@@ -817,6 +1141,8 @@ setCal(now.getFullYear(), now.getMonth()+1);
 selDate=todayStr();
 pickPoem(poemIdForDate(dayDate), false);
 renderDayBar();
+spk.poemId=poemIdForDate(dayDate);
+renderListenChips(); renderListenList(); renderListenNow();
 renderCalendar();
 switchTab('library');
 

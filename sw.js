@@ -1,5 +1,5 @@
 /* 诗词打卡 · Service Worker（离线缓存） */
-var CACHE = 'gushi-v6';
+var CACHE = 'gushi-v7';
 var ASSETS = [
   './',
   './index.html',
