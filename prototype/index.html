@@ -297,6 +297,25 @@
   .taskhead{display:flex;align-items:center;justify-content:center;gap:7px;margin:20px 0 6px;font-size:13px;color:#6B6353;letter-spacing:.06em}
   .taskhead svg{width:15px;height:15px;color:#A79D89;flex:none}
   .pager{text-align:center;font-size:11.5px;color:#A79D89;letter-spacing:.14em;margin-bottom:10px}
+  .pager b{color:#A2603F;font-weight:600}
+  .line-select{appearance:none;-webkit-appearance:none;-moz-appearance:none;border:1px solid rgba(179,70,57,.26);background-color:#FFF9F0;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A2603F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding:7px 32px 7px 15px;border-radius:999px;font-family:var(--serif);font-size:14px;color:#8E3B2D;letter-spacing:.08em;cursor:pointer;box-shadow:0 3px 10px rgba(169,64,47,.08);transition:.18s}
+  .line-select:hover{border-color:rgba(179,70,57,.45)}
+  .line-select:focus{outline:2px solid rgba(179,70,57,.22);outline-offset:1px}
+  .dtab{position:relative}
+  .dtab .dot{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#C35A49}
+  .dtab.on .dot{background:#FFF6EA}
+  .review-banner{display:flex;align-items:center;gap:8px;margin:12px 17px 0;padding:9px 12px;border-radius:12px;background:#F5EFE2;color:#6B6353;font-size:12px;line-height:1.5;letter-spacing:.02em}
+  .review-banner.lock{background:#F1EDE3;color:#8A8170}
+  .review-banner>svg{width:15px;height:15px;flex:none;color:#B34639}
+  .review-banner.lock>svg{color:#A79D89}
+  .task-line .mode-tag{flex:none;margin-left:6px;font-size:10px;color:#A2603F;background:rgba(243,231,212,.75);padding:2px 9px;border-radius:999px;letter-spacing:.05em;white-space:nowrap}
+  .lib-card.is-locked{opacity:.62}
+  .lib-card.is-locked .lib-title{color:#9A917F}
+  .st-pill{position:absolute;right:8px;top:8px;display:inline-flex;align-items:center;gap:3px;font-size:9.5px;padding:3px 8px;border-radius:999px;letter-spacing:.04em;z-index:2}
+  .st-pill svg{width:10px;height:10px;flex:none}
+  .st-pill.cur{color:#FFF6EA;background:linear-gradient(135deg,#C35A49,#A9402F);box-shadow:0 3px 8px rgba(169,64,47,.25)}
+  .st-pill.done{color:#A9402F;background:rgba(255,250,240,.9);border:1px solid rgba(179,70,57,.25)}
+  .st-pill.lock{color:#8A8170;background:rgba(255,252,245,.9);border:1px solid rgba(160,140,105,.28)}
   .task-card{position:relative;background:#FFFDF7;border:1px solid rgba(255,255,255,.95);border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(64,54,36,.1)}
   .task-badge{position:absolute;top:12px;left:12px;z-index:3;background:linear-gradient(135deg,#C35A49,#A9402F);color:#FFF6EA;font-size:11px;letter-spacing:.12em;padding:5px 11px;border-radius:9px;box-shadow:0 4px 12px rgba(169,64,47,.28)}
   .plate{position:relative;min-height:258px;overflow:hidden;background:linear-gradient(170deg,#F4EFE1 0%,#EAE3D0 55%,#DED6BF 100%)}
@@ -795,12 +814,13 @@
 
               <div class="taskhead">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M8 7h7M8 10.5h5"/></svg>
-                <span id="taskHead">小学二年级必背古诗文</span>
+                <select id="lineSelect" class="line-select" aria-label="选择年级册次学习线" onchange="onLineChange(this.value)"></select>
               </div>
-              <div class="pager">1 / 1</div>
+              <div class="pager" id="pager"></div>
 
               <div class="task-card">
-                <div class="task-badge">录音</div>
+                <div class="task-badge" id="taskBadge">录音</div>
+                <div id="reviewBanner"></div>
                 <div class="plate">
                   <svg class="land"><use href="#ink-mountain"/></svg>
                   <div class="plate-veil"></div>
@@ -821,11 +841,12 @@
                 </div>
                 <div class="task-line">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.3-6.5-10.5A6.5 6.5 0 0 1 18.5 10.5C18.5 15.7 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.2"/></svg>
-                  <span>打卡</span><i>|</i><span class="nm" id="taskNm">鹿柴 · 王维</span>
+                  <span>打卡</span><i>|</i><span class="nm" id="taskNm">咏鹅 · 骆宾王</span>
+                  <span class="mode-tag" id="modeTag" style="display:none"></span>
                   <span class="st" id="taskSt">未打卡</span>
                 </div>
                 <div class="task-div"></div>
-                <div class="task-acts">
+                <div class="task-acts" id="taskActs">
                   <button class="btn btn-ghost" onclick="openBrief()">任务描述</button>
                   <button class="btn btn-primary" id="btnDo" onclick="openTask()">做任务</button>
                 </div>
@@ -6025,9 +6046,176 @@ const POEMS = {
 
 const LIB = [{"t": "咏鹅", "g": "一年级上", "n": 0, "p": 0}, {"t": "江南", "g": "一年级上", "n": 2, "p": 40}, {"t": "画", "g": "一年级上", "n": 4, "p": 80}, {"t": "悯农（其二）", "g": "一年级上", "n": 1, "p": 20}, {"t": "古朗月行（节选）", "g": "一年级上", "n": 3, "p": 60}, {"t": "风", "g": "一年级上", "n": 0, "p": 0}, {"t": "春晓", "g": "一年级下", "n": 2, "p": 40}, {"t": "赠汪伦", "g": "一年级下", "n": 4, "p": 80}, {"t": "静夜思", "g": "一年级下", "n": 1, "p": 20}, {"t": "寻隐者不遇", "g": "一年级下", "n": 3, "p": 60}, {"t": "池上", "g": "一年级下", "n": 0, "p": 0}, {"t": "小池", "g": "一年级下", "n": 2, "p": 40}, {"t": "画鸡", "g": "一年级下", "n": 4, "p": 80}, {"t": "梅花", "g": "二年级上", "n": 1, "p": 20}, {"t": "小儿垂钓", "g": "二年级上", "n": 3, "p": 60}, {"t": "登鹳雀楼", "g": "二年级上", "n": 0, "p": 0}, {"t": "望庐山瀑布", "g": "二年级上", "n": 2, "p": 40}, {"t": "江雪", "g": "二年级上", "n": 4, "p": 80}, {"t": "夜宿山寺", "g": "二年级上", "n": 1, "p": 20}, {"t": "敕勒歌", "g": "二年级上", "n": 3, "p": 60}, {"t": "村居", "g": "二年级下", "n": 0, "p": 0}, {"t": "咏柳", "g": "二年级下", "n": 2, "p": 40}, {"t": "赋得古原草送别（节选）", "g": "二年级下", "n": 4, "p": 80}, {"t": "晓出净慈寺送林子方", "g": "二年级下", "n": 1, "p": 20}, {"t": "绝句（两个黄鹂鸣翠柳）", "g": "二年级下", "n": 3, "p": 60}, {"t": "悯农（其一）", "g": "二年级下", "n": 0, "p": 0}, {"t": "舟夜书所见", "g": "二年级下", "n": 2, "p": 40}, {"t": "所见", "g": "三年级上", "n": 4, "p": 80}, {"t": "山行", "g": "三年级上", "n": 1, "p": 20}, {"t": "赠刘景文", "g": "三年级上", "n": 3, "p": 60}, {"t": "夜书所见", "g": "三年级上", "n": 0, "p": 0}, {"t": "望天门山", "g": "三年级上", "n": 2, "p": 40}, {"t": "饮湖上初晴后雨", "g": "三年级上", "n": 4, "p": 80}, {"t": "望洞庭", "g": "三年级上", "n": 1, "p": 20}, {"t": "早发白帝城", "g": "三年级上", "n": 3, "p": 60}, {"t": "采莲曲", "g": "三年级上", "n": 0, "p": 0}, {"t": "绝句（迟日江山丽）", "g": "三年级下", "n": 2, "p": 40}, {"t": "惠崇春江晚景", "g": "三年级下", "n": 4, "p": 80}, {"t": "三衢道中", "g": "三年级下", "n": 1, "p": 20}, {"t": "忆江南", "g": "三年级下", "n": 3, "p": 60}, {"t": "元日", "g": "三年级下", "n": 0, "p": 0}, {"t": "清明", "g": "三年级下", "n": 2, "p": 40}, {"t": "九月九日忆山东兄弟", "g": "三年级下", "n": 4, "p": 80}, {"t": "滁州西涧", "g": "三年级下", "n": 1, "p": 20}, {"t": "大林寺桃花", "g": "三年级下", "n": 3, "p": 60}, {"t": "浪淘沙（其七）", "g": "四年级上", "n": 0, "p": 0}, {"t": "鹿柴", "g": "四年级上", "n": 2, "p": 40}, {"t": "暮江吟", "g": "四年级上", "n": 4, "p": 80}, {"t": "题西林壁", "g": "四年级上", "n": 1, "p": 20}, {"t": "雪梅", "g": "四年级上", "n": 3, "p": 60}, {"t": "嫦娥", "g": "四年级上", "n": 0, "p": 0}, {"t": "出塞", "g": "四年级上", "n": 2, "p": 40}, {"t": "凉州词（葡萄美酒夜光杯）", "g": "四年级上", "n": 4, "p": 80}, {"t": "夏日绝句", "g": "四年级上", "n": 1, "p": 20}, {"t": "别董大", "g": "四年级上", "n": 3, "p": 60}, {"t": "四时田园杂兴（其二十五）", "g": "四年级下", "n": 0, "p": 0}, {"t": "宿新市徐公店", "g": "四年级下", "n": 2, "p": 40}, {"t": "清平乐·村居", "g": "四年级下", "n": 4, "p": 80}, {"t": "江畔独步寻花", "g": "四年级下", "n": 1, "p": 20}, {"t": "蜂", "g": "四年级下", "n": 3, "p": 60}, {"t": "独坐敬亭山", "g": "四年级下", "n": 0, "p": 0}, {"t": "芙蓉楼送辛渐", "g": "四年级下", "n": 2, "p": 40}, {"t": "塞下曲", "g": "四年级下", "n": 4, "p": 80}, {"t": "墨梅", "g": "四年级下", "n": 1, "p": 20}, {"t": "蝉", "g": "五年级上", "n": 3, "p": 60}, {"t": "乞巧", "g": "五年级上", "n": 0, "p": 0}, {"t": "示儿", "g": "五年级上", "n": 2, "p": 40}, {"t": "题临安邸", "g": "五年级上", "n": 4, "p": 80}, {"t": "己亥杂诗", "g": "五年级上", "n": 1, "p": 20}, {"t": "山居秋暝", "g": "五年级上", "n": 3, "p": 60}, {"t": "枫桥夜泊", "g": "五年级上", "n": 0, "p": 0}, {"t": "长相思", "g": "五年级上", "n": 2, "p": 40}, {"t": "渔歌子", "g": "五年级上", "n": 4, "p": 80}, {"t": "观书有感（其一）", "g": "五年级上", "n": 1, "p": 20}, {"t": "观书有感（其二）", "g": "五年级上", "n": 3, "p": 60}, {"t": "四时田园杂兴（其三十一）", "g": "五年级下", "n": 0, "p": 0}, {"t": "稚子弄冰", "g": "五年级下", "n": 2, "p": 40}, {"t": "村晚", "g": "五年级下", "n": 4, "p": 80}, {"t": "游子吟", "g": "五年级下", "n": 1, "p": 20}, {"t": "鸟鸣涧", "g": "五年级下", "n": 3, "p": 60}, {"t": "从军行", "g": "五年级下", "n": 0, "p": 0}, {"t": "秋夜将晓出篱门迎凉有感", "g": "五年级下", "n": 2, "p": 40}, {"t": "闻官军收河南河北", "g": "五年级下", "n": 4, "p": 80}, {"t": "凉州词（黄河远上白云间）", "g": "五年级下", "n": 1, "p": 20}, {"t": "黄鹤楼送孟浩然之广陵", "g": "五年级下", "n": 3, "p": 60}, {"t": "乡村四月", "g": "五年级下", "n": 0, "p": 0}, {"t": "宿建德江", "g": "六年级上", "n": 2, "p": 40}, {"t": "六月二十七日望湖楼醉书", "g": "六年级上", "n": 4, "p": 80}, {"t": "西江月·夜行黄沙道中", "g": "六年级上", "n": 1, "p": 20}, {"t": "过故人庄", "g": "六年级上", "n": 3, "p": 60}, {"t": "春日", "g": "六年级上", "n": 0, "p": 0}, {"t": "回乡偶书", "g": "六年级上", "n": 2, "p": 40}, {"t": "浪淘沙（其一）", "g": "六年级上", "n": 4, "p": 80}, {"t": "江南春", "g": "六年级上", "n": 1, "p": 20}, {"t": "书湖阴先生壁", "g": "六年级上", "n": 3, "p": 60}, {"t": "寒食", "g": "六年级下", "n": 0, "p": 0}, {"t": "迢迢牵牛星", "g": "六年级下", "n": 2, "p": 40}, {"t": "十五夜望月", "g": "六年级下", "n": 4, "p": 80}, {"t": "长歌行", "g": "六年级下", "n": 1, "p": 20}, {"t": "马诗", "g": "六年级下", "n": 3, "p": 60}, {"t": "石灰吟", "g": "六年级下", "n": 0, "p": 0}, {"t": "竹石", "g": "六年级下", "n": 2, "p": 40}, {"t": "采薇（节选）", "g": "六年级下", "n": 4, "p": 80}, {"t": "送元二使安西", "g": "六年级下", "n": 1, "p": 20}, {"t": "春夜喜雨", "g": "六年级下", "n": 3, "p": 60}, {"t": "早春呈水部张十八员外", "g": "六年级下", "n": 0, "p": 0}, {"t": "江上渔者", "g": "六年级下", "n": 2, "p": 40}, {"t": "泊船瓜洲", "g": "六年级下", "n": 4, "p": 80}, {"t": "游园不值", "g": "六年级下", "n": 1, "p": 20}, {"t": "卜算子·送鲍浩然之浙东", "g": "六年级下", "n": 3, "p": 60}, {"t": "浣溪沙", "g": "六年级下", "n": 0, "p": 0}, {"t": "清平乐（春归何处）", "g": "六年级下", "n": 2, "p": 40}];
 
+/* ===================== 册次进度模型（与应用端一致；原型用内存演示，不写 localStorage） ===================== */
+const LINE_POEMS = {};
+LIB.forEach(function(it){ (LINE_POEMS[it.g] = LINE_POEMS[it.g] || []).push(it); });
+const LINE_KEYS = Object.keys(LINE_POEMS); /* 按 LIB 首次出现：一年级上 … 六年级下 */
+const prog = { cur: '一年级上', pos: {} };
+let cardMode = 'task';    /* task=当前指针诗可打卡 / practice=已学过的诗练习 / readonly=锁定或回看 */
+let readReason = null;    /* lock / review / empty-day */
+let dayIndex = 6;         /* 日期条 0-6，第7天=今天 */
+/* 演示用历史打卡：第2天回看《画》；真实原型中成功打卡后写到第7天 */
+const dayRecs = { 1: '画' };
+const PIN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+const LOCK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+
+function lineArr(k){ return LINE_POEMS[k] || []; }
+function lineLabel(k){ return k.replace('上','上册').replace('下','下册'); }
+function linePos(k){
+  const n = prog.pos[k] || 0, len = lineArr(k).length;
+  return len ? Math.max(0, Math.min(n, len)) : 0;
+}
+function lineFinished(k){ return linePos(k) >= lineArr(k).length; }
+function pointerItem(k){
+  const arr = lineArr(k);
+  return arr.length ? arr[Math.min(linePos(k), arr.length - 1)] : null;
+}
+/* 诗相对于当前学习线的状态：current / done / locked / other */
+function statusOfTitle(t){
+  const k = prog.cur, arr = lineArr(k);
+  let idx = -1;
+  for(let i = 0; i < arr.length; i++){ if(arr[i].t === t){ idx = i; break; } }
+  if(idx < 0) return 'other';
+  const pos = linePos(k);
+  if(idx < pos) return 'done';
+  if(idx === pos && !lineFinished(k)) return 'current';
+  return 'locked';
+}
+function dayLabel(i){
+  if(i === 6) return '今天';
+  if(i === 5) return '昨天';
+  return '11月' + (17 + i) + '日';
+}
+function renderLineSelect(){
+  const sel = document.getElementById('lineSelect');
+  if(sel && !sel.options.length){
+    sel.innerHTML = LINE_KEYS.map(k=>'<option value="'+k+'">'+lineLabel(k)+'</option>').join('');
+  }
+  if(sel) sel.value = prog.cur;
+  const pg = document.getElementById('pager');
+  if(!pg) return;
+  const arr = lineArr(prog.cur), pos = linePos(prog.cur);
+  if(!arr.length){ pg.textContent = ''; return; }
+  pg.innerHTML = pos >= arr.length
+    ? '本册 <b>' + arr.length + '</b> 首已完成 · 可反复练习'
+    : '第 <b>' + (pos + 1) + '</b> 首 / 共 ' + arr.length + ' 首';
+}
+function renderDayDots(){
+  document.querySelectorAll('#dayBar .dtab').forEach((b,i)=>{
+    b.classList.toggle('on', i === dayIndex);
+    let dot = b.querySelector('.dot');
+    if(dayRecs[i]){
+      if(!dot){ dot = document.createElement('i'); dot.className = 'dot'; b.appendChild(dot); }
+    }else if(dot){ dot.remove(); }
+  });
+}
+/* 统一渲染打卡卡的徽标 / 提示条 / 模式标签 / 状态 / 操作按钮（诗文内容仍由 fillCheckin 填充） */
+function renderRecChrome(p){
+  const badge = document.getElementById('taskBadge');
+  if(badge) badge.textContent = cardMode === 'readonly' ? '只读浏览' : '录音';
+
+  const bannerBox = document.getElementById('reviewBanner');
+  if(bannerBox){
+    let html = '';
+    if(cardMode === 'readonly'){
+      if(readReason === 'lock'){
+        const arr = lineArr(prog.cur);
+        let idx = -1;
+        for(let i = 0; i < arr.length; i++){ if(arr[i].t === p.title){ idx = i; break; } }
+        const prev = idx > 0 ? arr[idx - 1] : null;
+        html = '<div class="review-banner lock">' + LOCK_ICON +
+          '<span>「' + p.title + '」尚未解锁' + (prev ? '，先完成「' + prev.t + '」的打卡' : '') +
+          '；可只读浏览诗文</span></div>';
+      }else if(readReason === 'review'){
+        html = '<div class="review-banner">' + PIN_ICON +
+          '<span>回看 ' + dayLabel(dayIndex) + ' 的打卡记录，不影响当前学习进度</span></div>';
+      }else{
+        const cp = pointerItem(prog.cur);
+        html = '<div class="review-banner">' + PIN_ICON +
+          '<span>' + dayLabel(dayIndex) + ' 暂无打卡记录' + (cp ? '；当前计划为「' + cp.t + '」' : '') + '</span></div>';
+      }
+    }
+    bannerBox.innerHTML = html;
+  }
+
+  const tag = document.getElementById('modeTag');
+  if(tag){
+    if(cardMode === 'practice'){ tag.textContent = '练习 · 不推进进度'; tag.style.display = ''; }
+    else tag.style.display = 'none';
+  }
+
+  const st = document.getElementById('taskSt');
+  if(st){
+    let txt = '未打卡', ok = false;
+    if(cardMode === 'readonly' && readReason === 'review'){ txt = '当天已打卡'; ok = true; }
+    else if(cardMode === 'readonly' && readReason === 'lock'){ txt = '未解锁'; ok = false; }
+    else if(statusOfTitle(p.title) === 'done'){ txt = '已打卡'; ok = true; }
+    st.textContent = txt;
+    st.classList.toggle('ok', ok);
+  }
+
+  const acts = document.getElementById('taskActs');
+  if(acts){
+    if(cardMode === 'readonly'){
+      acts.innerHTML = '<button class="btn btn-ghost" onclick="openBrief()">任务描述</button>' +
+        '<button class="btn btn-primary" onclick="backToPlan()">返回当前任务</button>';
+    }else if(cardMode === 'practice'){
+      acts.innerHTML = '<button class="btn btn-ghost" onclick="openBrief()">任务描述</button>' +
+        '<button class="btn btn-primary" id="btnDo" onclick="openTask()">再录一次（练习）</button>';
+    }else{
+      acts.innerHTML = '<button class="btn btn-ghost" onclick="openBrief()">任务描述</button>' +
+        '<button class="btn btn-primary" id="btnDo" onclick="openTask()">做任务</button>';
+    }
+  }
+}
+/* 从书库点未解锁诗：直接进打卡页只读浏览 */
+function openLocked(title){
+  currentPoem = POEMS[title] || currentPoem;
+  dayIndex = 6;
+  cardMode = 'readonly';
+  readReason = 'lock';
+  renderDayDots();
+  fillCheckin(currentPoem);
+  go('checkin');
+}
+/* 从回看/锁定只读态返回今日指针任务 */
+function backToPlan(){
+  dayIndex = 6;
+  const item = pointerItem(prog.cur);
+  if(item) currentPoem = POEMS[item.t];
+  cardMode = lineFinished(prog.cur) ? 'practice' : 'task';
+  readReason = null;
+  renderDayDots();
+  fillCheckin(currentPoem);
+}
+/* 从详情页进入打卡前，按书库状态决定打卡卡模式 */
+function applyLibMode(title){
+  dayIndex = 6;
+  renderDayDots();
+  const stt = statusOfTitle(title);
+  if(stt === 'locked'){ cardMode = 'readonly'; readReason = 'lock'; }
+  else if(stt === 'current'){ cardMode = 'task'; readReason = null; }
+  else { cardMode = 'practice'; readReason = null; }
+}
+function onLineChange(k){
+  if(!LINE_POEMS[k]) return;
+  prog.cur = k;
+  dayIndex = 6;
+  const item = pointerItem(k);
+  if(item) currentPoem = POEMS[item.t];
+  cardMode = lineFinished(k) ? 'practice' : 'task';
+  readReason = null;
+  fillCheckin(currentPoem);
+  renderLineSelect();
+  renderDayDots();
+  renderLibrary();
+  toast('已切换到「' + lineLabel(k) + '」学习线');
+}
+
 /* ===================== 页面切换 ===================== */
 const TAB_SCREENS = ['home','library','calendar','mine'];
-let currentPoem = POEMS['鹿柴'];
+let currentPoem = POEMS['咏鹅'];
 
 function go(name){
   document.querySelectorAll('.screen').forEach(s=>{
@@ -6062,6 +6250,7 @@ function openPoem(title){
     '<div class="note"><b>'+n[0]+'</b><div>'+n[1]+'</div></div>'
   ).join('');
   document.getElementById('transBox').innerHTML = p.trans.map(t=>'<div class="trans-p">'+t+'</div>').join('');
+  applyLibMode(title);
   fillCheckin(p);
   switchTab('orig');
   go('detail');
@@ -6076,14 +6265,12 @@ function fillCheckin(p){
   document.getElementById('recNotes').innerHTML = p.notes.map(n=>'<div class="rn"><b>'+n[0]+'</b><span>'+n[1]+'</span></div>').join('');
   document.getElementById('recTrans').innerHTML = p.trans.map(t=>'<div class="rt">'+t+'</div>').join('');
   document.getElementById('taskNm').textContent = p.title + ' · ' + p.author.replace(/^\[.*?\]\s*/, '');
-  document.getElementById('taskHead').textContent = '小学' + p.grade.replace(/年级.*$/, '') + '年级必背古诗文';
   document.getElementById('briefMeta').textContent = p.title + ' · ' + p.author + ' · ' + p.grade;
-  const st = document.getElementById('taskSt');
-  st.textContent = '未打卡'; st.classList.remove('ok');
   recStep = 'idle'; clearInterval(recTimerId); updateMic();
   setPage(0);
   fillTask(p);
   document.getElementById('oklay').classList.remove('on');
+  renderRecChrome(p);
 }
 
 function switchTab(name){
@@ -6172,10 +6359,24 @@ document.getElementById('taskPages').addEventListener('touchend', e=>{
   const dx = e.changedTouches[0].clientX - tSwipeX; tSwipeX = null;
   if(Math.abs(dx) > 36) setTaskPage(curTaskPage() + (dx < 0 ? 1 : -1));
 }, {passive:true});
+/* 日期条：点击仅回看当天（只读），不改变进度指针；第7天=今天回到当前任务 */
 function setDay(btn){
-  document.querySelectorAll('#dayBar .dtab').forEach(d=>d.classList.remove('on'));
-  btn.classList.add('on');
-  toast('已切换到' + btn.textContent + '（演示）');
+  const btns = Array.prototype.slice.call(document.querySelectorAll('#dayBar .dtab'));
+  const i = btns.indexOf(btn);
+  if(i < 0) return;
+  dayIndex = i;
+  if(dayRecs[i]){
+    currentPoem = POEMS[dayRecs[i]] || currentPoem;
+    cardMode = 'readonly';
+    readReason = 'review';
+  }else{
+    const item = pointerItem(prog.cur);
+    if(item) currentPoem = POEMS[item.t];
+    cardMode = 'readonly';
+    readReason = 'empty-day';
+  }
+  renderDayDots();
+  fillCheckin(currentPoem);
 }
 
 let demoPlaying = false, demoTimeout = null;
@@ -6298,17 +6499,47 @@ function submitRec(){
   recStep = 'idle';
   updateMic();
   setTaskPage(0);
+
+  /* 仅当前指针诗的首次打卡推进指针；同一首反复录音（practice）只算练习 */
+  let advanced = false, finishedLine = false;
+  const savedTitle = currentPoem.title;
+  if(cardMode === 'task'){
+    const k = prog.cur, arr = lineArr(k);
+    let idx = -1;
+    for(let i = 0; i < arr.length; i++){ if(arr[i].t === savedTitle){ idx = i; break; } }
+    if(idx >= 0 && idx === linePos(k)){
+      prog.pos[k] = idx + 1;
+      advanced = true;
+      if(linePos(k) >= arr.length) finishedLine = true;
+    }
+  }
+  dayRecs[6] = savedTitle;
+  dayIndex = 6;
+
+  if(advanced){
+    const item = pointerItem(prog.cur);
+    if(item) currentPoem = POEMS[item.t] || currentPoem;
+    cardMode = finishedLine ? 'practice' : 'task';
+  }
+  readReason = null;
+  fillCheckin(currentPoem);
+  renderLineSelect();
+  renderDayDots();
+  renderLibrary();
+
   go('checkin');
-  const st = document.getElementById('taskSt');
-  st.textContent = '已打卡';
-  st.classList.add('ok');
   document.getElementById('oklay').classList.add('on');
-  toast('打卡成功');
+  toast(finishedLine
+    ? '太棒了，「' + lineLabel(prog.cur) + '」全部完成！可切换其他册次'
+    : (advanced ? '打卡成功' : '练习录音已保存'));
   setTimeout(()=>{ document.getElementById('oklay').classList.remove('on'); }, 1600);
 }
 
-/* 初始填充打卡卡内容（默认《鹿柴》） */
-fillCheckin(POEMS['鹿柴']);
+/* 初始填充打卡卡内容：首次打开默认一年级上册指针诗《咏鹅》 */
+currentPoem = POEMS['咏鹅'];
+fillCheckin(currentPoem);
+renderLineSelect();
+renderDayDots();
 
 /* ===================== 诗词库 ===================== */
 const GRADES = ['全部','一年级上','一年级下','二年级上','二年级下','三年级上','三年级下','四年级上','四年级下','五年级上','五年级下','六年级上','六年级下'];
@@ -6341,11 +6572,23 @@ function renderLibrary(){
   }
   grid.innerHTML = list.map(p=>{
     const learned = p.n > 0;
-    return '<div class="lib-card" onclick="openPoem(\''+p.t+'\')">'+
+    const stt = statusOfTitle(p.t);
+    let cls = 'lib-card', pill = '', click = "openPoem('" + p.t + "')", seal = learned ? '<div class="seal-mini">已诵</div>' : '';
+    if(stt === 'locked'){
+      cls += ' is-locked';
+      pill = '<span class="st-pill lock">' + LOCK_ICON + '未解锁</span>';
+      click = "openLocked('" + p.t + "')";
+      seal = '';
+    }else if(stt === 'current'){
+      pill = '<span class="st-pill cur">当前待打卡</span>';
+    }else if(stt === 'done'){
+      pill = '<span class="st-pill done">' + CHECK_ICON + '已完成</span>';
+    }
+    return '<div class="'+cls+'" onclick="'+click+'">'+
       '<div class="lib-art">'+
         '<svg class="art"><use href="#ink-mountain"/></svg>'+
         '<div class="tag">'+p.g+'</div>'+
-        (learned ? '<div class="seal-mini">已诵</div>' : '')+
+        pill + seal +
       '</div>'+
       '<div class="lib-body">'+
         '<div class="lib-title">'+p.t+'</div>'+
@@ -6412,8 +6655,8 @@ function toast(msg){
   toastTimer = setTimeout(()=>t.classList.remove('show'), 1900);
 }
 
-/* 初始渲染 */
-openPoem('鹿柴');
+/* 初始渲染：详情屏预填一年级上册《咏鹅》，落地首页；打卡卡已在上方初始化为指针任务 */
+openPoem('咏鹅');
 go('home');
 </script>
 </body>

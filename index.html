@@ -94,6 +94,26 @@
   .taskhead{display:flex;align-items:center;justify-content:center;gap:7px;margin:22px 0 6px;font-size:13px;color:#6B6353;letter-spacing:.06em}
   .taskhead svg{width:15px;height:15px;color:#A79D89;flex:none}
   .pager{text-align:center;font-size:11.5px;color:#A79D89;letter-spacing:.14em;margin-bottom:10px}
+  .pager b{color:#A2603F;font-weight:600}
+  .line-select{appearance:none;-webkit-appearance:none;-moz-appearance:none;border:1px solid rgba(169,64,47,.24);background-color:#FFF9F0;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A2603F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding:7px 32px 7px 15px;border-radius:999px;font-family:var(--serif);font-size:14px;color:#8E3B2D;letter-spacing:.1em;cursor:pointer;box-shadow:0 3px 10px rgba(169,64,47,.08);transition:.18s}
+  .line-select:hover{border-color:rgba(169,64,47,.45)}
+  .line-select:focus{outline:2px solid rgba(169,64,47,.22);outline-offset:1px}
+  .dtab{position:relative}
+  .dtab .dot{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#C35A49}
+  .dtab.on .dot{background:#FFF6EA}
+  .review-banner{display:flex;align-items:center;gap:8px;margin:12px 17px 0;padding:9px 12px;border-radius:12px;background:#F5EFE2;color:#6B6353;font-size:12px;line-height:1.5;letter-spacing:.02em}
+  .review-banner.lock{background:#F1EDE3;color:#8A8170}
+  .review-banner>svg{width:15px;height:15px;flex:none;color:#A2603F}
+  .review-banner.lock>svg{color:#A79D89}
+  .review-banner .rb-txt{flex:1;min-width:0}
+  .task-line .mode-tag{flex:none;margin-left:6px;font-size:10px;color:#A2603F;background:rgba(243,231,212,.75);padding:2px 9px;border-radius:999px;letter-spacing:.05em;white-space:nowrap}
+  .pcard .st-badge{position:absolute;bottom:12px;right:14px;display:inline-flex;align-items:center;gap:4px;font-size:10px;letter-spacing:.05em;color:var(--cin)}
+  .pcard .st-badge svg{width:11px;height:11px;flex:none}
+  .pcard .st-badge.lock{color:#A79D89}
+  .pcard .st-badge.cur{bottom:9px;color:#FFF6EA;background:linear-gradient(135deg,#C35A49,#A9402F);padding:4px 10px;border-radius:999px;box-shadow:0 4px 10px rgba(169,64,47,.22)}
+  .pcard.is-locked{opacity:.62}
+  .pcard.is-locked .t,.pcard.is-locked .l{color:#9A917F}
+  .pcard.is-locked:hover{transform:none;box-shadow:0 6px 18px rgba(64,54,36,.05)}
   .task-card{position:relative;max-width:400px;margin:0 auto;background:#FFFDF7;border:1px solid rgba(255,255,255,.95);border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(64,54,36,.1)}
   .task-badge{position:absolute;top:12px;left:12px;z-index:3;background:linear-gradient(135deg,#C35A49,#A9402F);color:#FFF6EA;font-size:11px;letter-spacing:.12em;padding:5px 11px;border-radius:9px;box-shadow:0 4px 12px rgba(169,64,47,.28)}
   .plate{position:relative;min-height:258px;overflow:hidden;background:linear-gradient(170deg,#F4EFE1 0%,#EAE3D0 55%,#DED6BF 100%)}
@@ -291,9 +311,9 @@
     <div class="taskchips"><span class="chip on">录音</span></div>
     <div class="taskhead">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19.5A2.5 2.5 0 0 1 5.5 17H20"/><path d="M5.5 2H20v20H5.5A2.5 2.5 0 0 1 3 19.5v-15A2.5 2.5 0 0 1 5.5 2z"/></svg>
-      <span id="taskHead">小学古诗词</span>
+      <select id="lineSelect" class="line-select" aria-label="选择年级册次学习线"></select>
     </div>
-    <div class="pager" id="pager">1 / 1</div>
+    <div class="pager" id="pager"></div>
     <div id="recCard"></div>
   </section>
 
@@ -452,6 +472,8 @@ var LANDSCAPE='<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop o
   +'<path d="M0 214 L60 196 L120 210 L180 192 L240 212 L300 196 L360 214 L400 202 V220 H0 Z" fill="#5F6B54" opacity=".3"/>'
   +'<rect x="0" y="166" width="400" height="26" fill="url(#pg)" opacity=".85"/>';
 var PIN_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+var LOCK_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+var CHECK_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
 
 /* ---------- 状态 ---------- */
 var records=[]; try{records=JSON.parse(localStorage.getItem(LS_RECS)||'[]')}catch(e){records=[]}
@@ -464,6 +486,46 @@ var curBlob=null, curURL=null, curDur=0;
 var playAudio=null, playKey=null, playBtn=null;
 
 function save(){localStorage.setItem(LS_RECS, JSON.stringify(records))}
+
+/* ---------- 打卡进度：按年级册次分线，册内顺序解锁，指针推进 ---------- */
+var LS_PROG='gc_progress_v1';
+var LINE_POEMS={};
+POEMS.forEach(function(p){ var k=p.grade+'-'+p.semester; (LINE_POEMS[k]=LINE_POEMS[k]||[]).push(p) });
+var LINE_KEYS=Object.keys(LINE_POEMS); /* 随 POEMS 顺序：1-上、1-下 … 6-下 */
+var progress=loadProgress();
+function defaultProgress(){ return {cur:'1-上', pos:{}} }
+function loadProgress(){
+  var d=null;
+  try{ d=JSON.parse(localStorage.getItem(LS_PROG)||'null') }catch(e){ d=null }
+  if(!d || typeof d!=='object') d=defaultProgress();
+  if(!d.pos || typeof d.pos!=='object') d.pos={};
+  if(!d.cur || !LINE_POEMS[d.cur]) d.cur='1-上';
+  return d;
+}
+function saveProgress(){ try{ localStorage.setItem(LS_PROG, JSON.stringify(progress)) }catch(e){} }
+function linePoems(k){ return LINE_POEMS[k]||[] }
+function lineLabel(k){ var l=LINE_POEMS[k]; return l && l.length ? gradeName(l[0]) : k }
+function linePos(k){
+  var n=progress.pos[k]||0, len=linePoems(k).length;
+  if(!(n>=0)) n=0;
+  return len ? Math.min(n, len) : 0;
+}
+function isLineFinished(k){ return linePos(k)>=linePoems(k).length }
+function pointerPoem(k){
+  var list=linePoems(k);
+  if(!list.length) return null;
+  return list[Math.min(linePos(k), list.length-1)];
+}
+/* 诗词相对于当前学习线的状态：current 待打卡 / done 已完成 / locked 未解锁 / other 属于其他册次线 */
+function lineStatus(p){
+  var k=progress.cur, list=linePoems(k), idx=-1;
+  for(var i=0;i<list.length;i++){ if(list[i].id===p.id){ idx=i; break } }
+  if(idx<0) return 'other';
+  var pos=linePos(k);
+  if(idx<pos) return 'done';
+  if(idx===pos && !isLineFinished(k)) return 'current';
+  return 'locked';
+}
 function pad(n){return n<10?'0'+n:''+n}
 function fmtDate(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 function todayStr(){return fmtDate(new Date())}
@@ -510,7 +572,7 @@ function idbDel(key){
 function switchTab(name){
   $$('#dock button').forEach(function(b){b.classList.toggle('on', b.dataset.tab===name)});
   $$('.page').forEach(function(p){p.classList.toggle('on', p.id==='page-'+name)});
-  if(name==='checkin'){renderDayBar()}
+  if(name==='checkin'){renderLineSelect(); renderDayBar()}
   if(name==='listen'){renderListenChips(); renderListenNow(); if(ltTab==='history'){renderListenHistory()}else{renderListenList()}}
   if(name==='calendar'){renderCalendar()}
   window.scrollTo(0,0);
@@ -518,6 +580,7 @@ function switchTab(name){
 $('#dock').addEventListener('click',function(e){
   var b=e.target.closest('button'); if(!b)return;
   if(b.dataset.tab==='checkin' && recoder && recoder.state==='recording') return; // 录音中不切页
+  if(b.dataset.tab==='checkin') enterCheckin(); // 点底部「打卡」回到今日当前任务
   switchTab(b.dataset.tab);
 });
 
@@ -558,17 +621,29 @@ function renderLibrary(){
     }
     return true;
   });
-  $('#libSub').innerHTML='统编版小学语文 · 共 <b>'+POEMS.length+'</b> 首 · 当前显示 '+list.length+' 首';
+  var lp=pointerPoem(progress.cur);
+  $('#libSub').innerHTML='统编版小学语文 · 共 <b>'+POEMS.length+'</b> 首 · 当前显示 '+list.length+' 首 · 当前计划 <b>'+lineLabel(progress.cur)+'</b>「'+(lp?esc(lp.title):'')+'」';
   var box=$('#poemList');
   if(!list.length){box.innerHTML='<div class="empty">没有符合条件的诗词</div>';return}
   box.innerHTML=list.map(function(p){
     var n=m[p.id]||0;
-    return '<div class="pcard" data-id="'+p.id+'">'
+    var stt=lineStatus(p), badge='', cls='pcard';
+    if(stt==='locked'){
+      cls+=' is-locked';
+      badge='<div class="st-badge lock">'+LOCK_ICON+'未解锁</div>';
+    }else if(stt==='current'){
+      badge='<div class="st-badge cur">当前待打卡</div>';
+    }else if(stt==='done'){
+      badge='<div class="st-badge done">'+CHECK_ICON+'已完成'+(n?' · '+n+' 次':'')+'</div>';
+    }else if(n){
+      badge='<div class="st-badge done">'+CHECK_ICON+'已读 '+n+' 次</div>';
+    }
+    return '<div class="'+cls+'" data-id="'+p.id+'">'
       +'<div class="t">'+esc(p.title)+'</div>'
       +'<div class="m">['+p.dynasty+'] '+esc(p.author)+' · '+esc(p.genre)+'</div>'
       +'<div class="l">'+esc(p.lines[0])+'</div>'
       +'<div class="g">'+gradeName(p)+'</div>'
-      +(n?'<div class="rd">已读 '+n+' 次</div>':'')
+      +badge
       +'</div>';
   }).join('');
 }
@@ -578,22 +653,50 @@ $('#poemList').addEventListener('click',function(e){
 });
 
 /* ---------- 打卡页 ---------- */
+var cardMode='task';   /* task=当前指针诗可打卡 / practice=已学过的诗练习录音 / readonly=锁定或回看 */
+var readReason=null;   /* lock / review / empty-day */
+function fmtCnDate(ds){
+  if(ds===todayStr()) return '今天';
+  var y=new Date(); y.setDate(y.getDate()-1);
+  if(ds===fmtDate(y)) return '昨天';
+  var a=ds.split('-'); return (+a[1])+'月'+(+a[2])+'日';
+}
+/* 进入打卡页的默认状态：今天 + 当前学习线指针诗 */
+function enterCheckin(){
+  dayDate=todayStr();
+  curPoem=pointerPoem(progress.cur);
+  cardMode=isLineFinished(progress.cur)?'practice':'task';
+  readReason=null;
+  renderLineSelect(); renderDayBar(); renderRecCard();
+}
+/* 从书库点卡片：当前诗去打卡；已完成/其他册次可练习；未解锁只读 */
 function pickPoem(id, fromLib){
   if(recoder && recoder.state==='recording'){ discardRec(true); }
-  curPoem=POEMS.find(function(p){return p.id===id});
-  renderRecCard();
-  if(fromLib) switchTab('checkin');
+  var p=poemById(id); if(!p) return;
+  curPoem=p;
+  if(fromLib){
+    dayDate=todayStr();
+    var stt=lineStatus(p);
+    if(stt==='locked'){ cardMode='readonly'; readReason='lock'; }
+    else if(stt==='current'){ cardMode='task'; readReason=null; }
+    else { cardMode='practice'; readReason=null; }
+    switchTab('checkin');
+    renderLineSelect(); renderDayBar(); renderRecCard();
+  }else{
+    renderRecCard();
+  }
+}
+/* 从回看/锁定只读态返回今日当前任务 */
+function backToPlan(){
+  dayDate=todayStr();
+  curPoem=pointerPoem(progress.cur);
+  cardMode=isLineFinished(progress.cur)?'practice':'task';
+  readReason=null;
+  renderDayBar(); renderRecCard();
 }
 function mondayOf(d){
   var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
   var w=(x.getDay()+6)%7; x.setDate(x.getDate()-w); return x;
-}
-function poemIdForDate(ds){
-  var rec=records.filter(function(r){return r.date===ds});
-  if(rec.length) return rec[0].poemId;
-  var d=new Date(ds+'T00:00:00');
-  var doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
-  return POEMS[(doy-1)%POEMS.length].id;
 }
 function hasRecOn(pid, ds){
   return records.some(function(r){return r.poemId===pid && r.date===ds});
@@ -604,7 +707,8 @@ function renderDayBar(){
   for(var i=0;i<7;i++){
     var d=new Date(base); d.setDate(base.getDate()+i);
     var ds=fmtDate(d);
-    html+='<button class="dtab'+(ds===dayDate?' on':'')+'" data-d="'+ds+'">第'+(i+1)+'天</button>';
+    var dot=records.some(function(r){return r.date===ds})?'<i class="dot"></i>':'';
+    html+='<button class="dtab'+(ds===dayDate?' on':'')+'" data-d="'+ds+'">第'+(i+1)+'天'+dot+'</button>';
   }
   bar.innerHTML=html;
 }
@@ -612,7 +716,41 @@ $('#dayBar').addEventListener('click',function(e){
   var b=e.target.closest('.dtab'); if(!b) return;
   if(recoder && recoder.state==='recording'){toast('请先停止录音');return}
   dayDate=b.dataset.d;
-  pickPoem(poemIdForDate(dayDate), false);
+  var rec=records.filter(function(r){return r.date===dayDate});
+  if(rec.length){
+    /* 回看当天已有打卡：只读展示当天那首，不移动进度指针 */
+    var p=poemById(rec[0].poemId);
+    if(p){ curPoem=p; cardMode='readonly'; readReason='review'; }
+  }else{
+    /* 当天无打卡：展示当前计划诗，并提示该日暂无记录 */
+    curPoem=pointerPoem(progress.cur);
+    cardMode='readonly'; readReason='empty-day';
+  }
+  renderDayBar(); renderRecCard();
+});
+function renderLineSelect(){
+  var sel=$('#lineSelect'); if(!sel) return;
+  if(!sel.options.length){
+    sel.innerHTML=LINE_KEYS.map(function(k){return '<option value="'+k+'">'+lineLabel(k)+'</option>'}).join('');
+  }
+  sel.value=progress.cur;
+  var pg=$('#pager');
+  if(!pg) return;
+  var list=linePoems(progress.cur), pos=linePos(progress.cur);
+  if(!list.length){ pg.textContent=''; return }
+  pg.innerHTML = pos>=list.length
+    ? '本册 <b>'+list.length+'</b> 首已完成 · 可反复练习'
+    : '第 <b>'+(pos+1)+'</b> 首 / 共 '+list.length+' 首';
+}
+$('#lineSelect').addEventListener('change',function(){
+  progress.cur=this.value;
+  saveProgress();
+  dayDate=todayStr();
+  curPoem=pointerPoem(progress.cur);
+  cardMode=isLineFinished(progress.cur)?'practice':'task';
+  readReason=null;
+  renderLineSelect(); renderDayBar(); renderRecCard(); renderLibrary();
+  toast('已切换到「'+lineLabel(progress.cur)+'」学习线');
 });
 function openBrief(){
   if(!curPoem) return;
@@ -624,12 +762,37 @@ $('#briefSheet').addEventListener('click',function(e){
 });
 function renderRecCard(){
   if(!curPoem) return;
-  var p=curPoem, ok=hasRecOn(p.id, dayDate);
-  $('#taskHead').textContent='小学'+CN[p.grade-1]+'年级必背古诗文';
-  $('#pager').textContent='1 / 1';
+  var p=curPoem;
+  var statusDs=(cardMode==='readonly')?dayDate:todayStr();
+  var ok=hasRecOn(p.id, statusDs);
+  var banner='';
+  if(cardMode==='readonly'){
+    if(readReason==='lock'){
+      var list=linePoems(progress.cur), idx=-1;
+      for(var i=0;i<list.length;i++){ if(list[i].id===p.id){ idx=i; break } }
+      var prev=(idx>0)?list[idx-1]:null;
+      banner='<div class="review-banner lock">'+LOCK_ICON+'<span class="rb-txt">「'+esc(p.title)+'」尚未解锁'+(prev?'，先完成「'+esc(prev.title)+'」的打卡':'')+'；可只读浏览诗文</span></div>';
+    }else if(readReason==='review'){
+      banner='<div class="review-banner">'+PIN_ICON+'<span class="rb-txt">回看 '+fmtCnDate(dayDate)+' 的打卡记录，不影响当前学习进度</span></div>';
+    }else{
+      var cp=pointerPoem(progress.cur);
+      banner='<div class="review-banner">'+PIN_ICON+'<span class="rb-txt">'+fmtCnDate(dayDate)+' 暂无打卡记录'+(cp?'；当前计划为「'+esc(cp.title)+'」':'')+'</span></div>';
+    }
+  }
+  var modeTag=(cardMode==='practice')?'<span class="mode-tag">练习 · 不推进进度</span>':'';
+  var acts;
+  if(cardMode==='readonly'){
+    acts='<div class="task-acts"><button class="btn btn-gh" id="btnBrief">任务描述</button><button class="btn btn-pri" id="btnBackPlan" style="flex:1">返回当前任务</button></div>';
+  }else if(cardMode==='practice'){
+    acts='<div class="task-acts"><button class="btn btn-gh" id="btnBrief">任务描述</button><button class="btn btn-pri" id="btnDo" style="flex:1">再录一次（练习）</button></div>';
+  }else{
+    acts='<div class="task-acts"><button class="btn btn-gh" id="btnBrief">任务描述</button><button class="btn btn-pri" id="btnDo">做任务</button></div>';
+  }
+  var statusTxt=ok ? ((cardMode==='readonly')?'当天已打卡':'今日已打卡') : '未打卡';
   $('#recCard').innerHTML=
     '<div class="task-card">'
-    +'<div class="task-badge">录音</div>'
+    +'<div class="task-badge">'+(cardMode==='readonly'?'只读浏览':'录音')+'</div>'
+    +banner
     +'<div class="plate">'
     +'<svg class="land" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+LANDSCAPE+'</svg>'
     +'<div class="plate-veil"></div>'
@@ -646,9 +809,10 @@ function renderRecCard(){
     +'<div class="pg">'+p.translation.map(function(t){return '<div class="rt">'+esc(t)+'</div>'}).join('')+'</div>'
     +'</div></div></div>'
     +'<div class="task-line">'+PIN_ICON+'<span>打卡</span><i>|</i><span class="nm">'+esc(p.title)+' · '+esc(p.author)+'</span>'
-    +'<span class="st'+(ok?' ok':'')+'">'+(ok?'已打卡':'未打卡')+'</span></div>'
+    +modeTag
+    +'<span class="st'+(ok?' ok':'')+'">'+statusTxt+'</span></div>'
     +'<div class="task-div"></div>'
-    +'<div class="task-acts"><button class="btn btn-gh" id="btnBrief">任务描述</button><button class="btn btn-pri" id="btnDo">做任务</button></div>'
+    +acts
     +'</div>';
 }
 function curPage(sel){
@@ -672,6 +836,7 @@ $('#recCard').addEventListener('click',function(e){
   var rp=e.target.closest('#pgBar .rp');
   if(rp){ setPage('#pages','#pgBar',parseInt(rp.dataset.i,10)); return }
   if(e.target.closest('#btnBrief')){openBrief();return}
+  if(e.target.closest('#btnBackPlan')){backToPlan();return}
   if(e.target.closest('#btnDo')){openTask();return}
 });
 var swipeX=null;
@@ -796,9 +961,33 @@ $('#btnSave').addEventListener('click',function(){
   idbPut(key, curBlob, meta).then(function(){
     records.push({key:key, poemId:meta.poemId, date:meta.date, dur:curDur, at:Date.now()});
     save();
+    /* 仅当打卡的是当前学习线指针诗（首次打卡推进）时，指针前移；练习录音不推进 */
+    var advanced=false, finishedLine=false;
+    if(cardMode==='task' && curPoem){
+      var k=progress.cur, arr=linePoems(k), idx=-1;
+      for(var i=0;i<arr.length;i++){ if(arr[i].id===curPoem.id){ idx=i; break } }
+      if(idx>=0 && idx===linePos(k)){
+        progress.pos[k]=idx+1;
+        saveProgress();
+        advanced=true;
+        finishedLine=(progress.pos[k]>=arr.length);
+      }
+    }
     curBlob=null; if(curURL){URL.revokeObjectURL(curURL);curURL=null}
     closeSheet();
     closeTask();
+    if(advanced){
+      dayDate=todayStr();
+      var nk=progress.cur, nlist=linePoems(nk);
+      if(linePos(nk)>=nlist.length){
+        curPoem=nlist[nlist.length-1]; cardMode='practice';
+        if(finishedLine) setTimeout(function(){toast('太棒了，「'+lineLabel(nk)+'」全部完成！可切换其他册次')},1700);
+      }else{
+        curPoem=nlist[linePos(nk)]; cardMode='task';
+      }
+      readReason=null;
+      renderLineSelect();
+    }
     renderDayBar(); renderRecCard(); renderLibrary();
     $('#stampDate').textContent=(new Date().getMonth()+1)+'月'+new Date().getDate()+'日';
     var ov=$('#successOverlay'); ov.classList.add('on');
@@ -910,7 +1099,7 @@ var listenHist=[]; try{listenHist=JSON.parse(localStorage.getItem(LS_HIST)||'[]'
 if(!Array.isArray(listenHist)) listenHist=[];
 var lf={grade:0};
 var ltTab='today';
-var spk={poemId:null, item:0, items:[], playing:false, paused:false, mode:'list', seq:0};
+var spk={poemId:null, item:0, items:[], playing:false, paused:false, mode:'list', seq:0, queue:null};
 var ICO_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
 var ICO_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
 var ICO_PREV='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zM20 6v12l-9-6z"/></svg>';
@@ -936,12 +1125,17 @@ function fmtListenTime(ts){
   if(d.getFullYear()===n.getFullYear()) return (d.getMonth()+1)+'月'+d.getDate()+'日 '+hm;
   return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';
 }
+/* 历史畅听：记录在磨耳朵里的收听，同一首置顶，按收听时间由近及远 */
 function recordListen(pid){
   listenHist=listenHist.filter(function(h){return h.poemId!==pid});
   listenHist.unshift({poemId:pid, at:Date.now()});
   if(listenHist.length>200) listenHist.length=200;
-  try{localStorage.setItem(LS_HIST, JSON.stringify(listenHist))}catch(e){}
+  try{ localStorage.setItem(LS_HIST, JSON.stringify(listenHist)) }catch(e){}
   if(ltTab==='history') renderListenHistory();
+}
+function activeQueue(){
+  if(Array.isArray(spk.queue) && spk.queue.length) return spk.queue.slice();
+  return listenFiltered().map(function(p){return p.id});
 }
 function renderListenChips(){
   var g=$('#lnGradeChips'); g.innerHTML='';
@@ -994,19 +1188,21 @@ function speakCurrent(){
 }
 function onSpkPoemEnd(){
   if(spk.mode==='loop'){ spk.item=0; speakCurrent(); return }
-  var list=listenFiltered();
-  if(!list.length){ listenStop(); return }
-  var i=list.findIndex(function(p){return p.id===spk.poemId});
-  var np=list[(i+1)%list.length];
+  var q=activeQueue();
+  if(!q.length){ listenStop(); return }
+  var i=q.indexOf(spk.poemId);
+  var nid=q[(i+1)%q.length];
+  var np=poemById(nid);
+  if(!np){ listenStop(); return }
   spk.poemId=np.id; spk.items=buildSpkItems(np); spk.item=0;
-  recordListen(np.id);
   speakCurrent();
 }
-function listenPlay(pid){
+function listenPlay(pid, queue){
   if(!TTS_OK){ toast('当前浏览器不支持语音朗读，请换用 Safari / Chrome'); return }
   var p=poemById(pid); if(!p) return;
   stopSpeak();
   spk.poemId=pid; spk.items=buildSpkItems(p); spk.item=0;
+  spk.queue=Array.isArray(queue)?queue.slice():null;
   spk.playing=true; spk.paused=false;
   recordListen(pid);
   speakCurrent();
@@ -1025,16 +1221,17 @@ function listenToggle(){
   if(spk.paused && poemById(spk.poemId) && spk.items.length){
     spk.playing=true; spk.paused=false; speakCurrent(); return;
   }
-  var p=poemById(spk.poemId) || listenFiltered()[0];
-  if(!p){ toast('当前筛选下没有诗词'); return }
-  listenPlay(p.id);
+  var q=activeQueue();
+  var p=poemById(spk.poemId) || (q.length?poemById(q[0]):null);
+  if(!p){ toast('当前列表没有诗词'); return }
+  listenPlay(p.id, q);
 }
 function listenStep(dir){
-  var list=listenFiltered();
-  if(!list.length){ toast('当前筛选下没有诗词'); return }
-  var i=list.findIndex(function(p){return p.id===spk.poemId});
-  if(i<0) i=0; else i=(i+dir+list.length)%list.length;
-  listenPlay(list[i].id);
+  var q=activeQueue();
+  if(!q.length){ toast('当前列表没有诗词'); return }
+  var i=q.indexOf(spk.poemId);
+  if(i<0) i=0; else i=(i+dir+q.length)%q.length;
+  listenPlay(q[i], q);
 }
 function renderListenNow(){
   var box=$('#listenNow'); if(!box) return;
@@ -1099,7 +1296,14 @@ function setListenTab(tab){
   $$('#lnTabs .ltab').forEach(function(b){ b.classList.toggle('on', b.dataset.tab===tab) });
   $('#lnTodayPane').style.display=(tab==='today')?'':'none';
   $('#lnHistPane').style.display=(tab==='history')?'':'none';
-  if(tab==='history'){ renderListenHistory() } else { renderListenList() }
+  var sub=$('#lnSub');
+  if(tab==='history'){
+    var hn=listenHist.filter(function(h){return poemById(h.poemId)}).length;
+    if(sub) sub.innerHTML='按收听时间由近及远 · 共 <b>'+hn+'</b> 首 · 点篇目连续朗读';
+    renderListenHistory();
+  }else{
+    renderListenList();
+  }
 }
 function updateListenMark(){
   $$('#listenList .litem, #listenHist .litem').forEach(function(c){ c.classList.toggle('playing', +c.dataset.id===spk.poemId) });
@@ -1107,8 +1311,11 @@ function updateListenMark(){
 function onListenItemClick(e){
   var c=e.target.closest('.litem'); if(!c) return;
   var pid=+c.dataset.id;
+  var q=(e.currentTarget.id==='listenHist')
+    ? listenHist.map(function(h){return h.poemId}).filter(function(id){return !!poemById(id)})
+    : listenFiltered().map(function(p){return p.id});
   if(spk.playing && spk.poemId===pid){ listenToggle(); return }
-  listenPlay(pid);
+  listenPlay(pid, q);
 }
 $('#lnTabs').addEventListener('click',function(e){
   var b=e.target.closest('.ltab'); if(!b) return;
@@ -1139,9 +1346,13 @@ renderLibrary();
 var now=new Date();
 setCal(now.getFullYear(), now.getMonth()+1);
 selDate=todayStr();
-pickPoem(poemIdForDate(dayDate), false);
+dayDate=todayStr();
+curPoem=pointerPoem(progress.cur);
+cardMode=isLineFinished(progress.cur)?'practice':'task';
+renderLineSelect();
 renderDayBar();
-spk.poemId=poemIdForDate(dayDate);
+renderRecCard();
+spk.poemId=curPoem?curPoem.id:POEMS[0].id;
 renderListenChips(); renderListenList(); renderListenNow();
 renderCalendar();
 switchTab('library');
